@@ -1,3 +1,6 @@
+body {
+  font-family: "Plus Jakarta Sans", sans-serif !important;
+}
 .navbar {
   height: 5rem;
   background-color: white;
@@ -11,4 +14,73 @@
 }
 .fa-brands {
   font-size: 2rem;
+}
+/* Page Heading & Button */
+h3 {
+  font-weight: 600;
+  color: #222222;
+  margin-bottom: 1rem;
+}
+
+form[action="/listings/new"] button {
+  background-color: #fe424d;
+  color: white;
+  border: none;
+  padding: 0.5rem 1.2rem;
+  border-radius: 8px;
+  font-weight: 500;
+  margin-bottom: 1.5rem;
+  transition: background-color 0.2s ease;
+}
+
+form[action="/listings/new"] button:hover {
+  background-color: #e0313c;
+}
+
+/* Listing Card Overrides */
+.card {
+  border: none !important;
+  background-color: transparent !important;
+  margin-bottom: 2rem;
+  cursor: pointer;
+  width: 100% !important;
+}
+
+/* Rounded Square Image Container */
+.card-img-top {
+  border-radius: 1rem !important;
+  width: 100% !important;
+  aspect-ratio: 1 / 1;
+  object-fit: cover !important;
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.card:hover .card-img-top {
+  opacity: 0.92;
+}
+
+/* Card Text Area */
+.card-body {
+  padding: 0.6rem 0 0 0 !important;
+}
+
+/* Title Styling */
+.card-text {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #222222;
+  margin-bottom: 0.15rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Price Styling */
+.card-body p:last-child {
+  font-size: 0.9rem;
+  color: #717171;
+  font-weight: 400;
+  margin-bottom: 0;
 }
