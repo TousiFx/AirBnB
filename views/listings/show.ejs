@@ -1,11 +1,8 @@
 <% layout("/layouts/boilerplate") %>
+<link rel="stylesheet" href="/css/show.css" />
 <h3>Listing Details :</h3>
 <% if (listing.image && listing.image.url) { %>
-<img
-  src="<%= listing.image.url %>"
-  alt="<%= listing.title %>"
-  style="max-width: 400px; height: auto"
-/>
+<img src="<%= listing.image.url %>" alt="<%= listing.title %>" style="max-width: 400px; height: auto" />
 <% } %>
 <ul>
   <li><%= listing.title %></li>

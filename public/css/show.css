@@ -1,0 +1,114 @@
+/* Center and constrain the page content */
+.container {
+  max-width: 720px !important;
+  margin: 2rem auto !important;
+}
+
+/* Heading */
+h3 {
+  font-weight: 700;
+  color: #222222;
+  margin-bottom: 1.25rem;
+}
+
+/* Wide rounded image (overrides inline max-width: 400px) */
+img {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 360px !important;
+  object-fit: cover;
+  border-radius: 1rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Remove default bullet list styling */
+ul {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 1rem;
+}
+
+ul li {
+  color: #484848;
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 0.4rem;
+}
+
+/* 1st item: Title */
+ul li:nth-child(1) {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #222222;
+  margin-bottom: 0.5rem;
+}
+
+/* 2nd item: Description */
+ul li:nth-child(2) {
+  color: #555555;
+  margin-bottom: 1rem;
+}
+
+/* 3rd item: Price */
+ul li:nth-child(3) {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #222222;
+}
+
+/* 4th & 5th items: Location and Country inline */
+ul li:nth-child(4),
+ul li:nth-child(5) {
+  display: inline-block;
+  color: #717171;
+  font-size: 0.95rem;
+}
+
+ul li:nth-child(4)::after {
+  content: ", ";
+  margin-right: 4px;
+}
+
+/* Hide extra <br> tags so buttons sit cleanly */
+br {
+  display: none;
+}
+
+/* Edit Link styled as a primary button */
+a[href*="/edit"] {
+  display: inline-block;
+  background-color: #fe424d;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 0.55rem 1.4rem;
+  border-radius: 8px;
+  font-weight: 500;
+  margin-right: 0.75rem;
+  transition: background-color 0.2s ease;
+}
+
+a[href*="/edit"]:hover {
+  background-color: #e0313c;
+  color: #ffffff;
+}
+
+/* Delete Form & Button inline next to Edit */
+form[action*="DELETE"] {
+  display: inline-block;
+}
+
+form[action*="DELETE"] button {
+  background-color: #222222;
+  color: #ffffff;
+  border: none;
+  padding: 0.55rem 1.4rem;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+form[action*="DELETE"] button:hover {
+  background-color: #000000;
+}

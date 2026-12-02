@@ -1,5 +1,11 @@
 body {
   font-family: "Plus Jakarta Sans", sans-serif !important;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+.container {
+  flex: 1;
 }
 .navbar {
   height: 5rem;
@@ -20,6 +26,9 @@ h3 {
   font-weight: 600;
   color: #222222;
   margin-bottom: 1rem;
+}
+a {
+  text-decoration: none !important;
 }
 
 form[action="/listings/new"] button {
