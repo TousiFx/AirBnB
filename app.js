@@ -5,18 +5,13 @@ const Listing = require("./models/listing.js");
 const path = require("path");
 const methodOverride = require("method-override");
 const ejsMate = require("ejs-mate");
+const wrapAsync = require("./utils/wrapAsync.js");
 
 class ExpressError extends Error {
   constructor(statusCode, message) {
     super(message);
     this.statusCode = statusCode;
   }
-}
-
-function wrapAsync(fn) {
-  return function (req, res, next) {
-    fn(req, res, next).catch(next);
-  };
 }
 
 const MONGO_URL = "mongodb://127.0.0.1:27017/Travel";
@@ -132,17 +127,6 @@ app.delete(
 
 app.use((req, res, next) => {
   next(new ExpressError(404, "Page Not Found"));
-});
-
-app.use((err, req, res, next) => {
-  let { statusCode = 500, message = "Something went wrong" } = err;
-  if (err.name === "CastError") {
-    statusCode = 400;
-    message = "Invalid listing ID";
-  } else if (err.name === "ValidationError") {
-    statusCode = 400;
-  }
-  res.status(statusCode).send(message);
 });
 
 app.use((err, req, res, next) => {
