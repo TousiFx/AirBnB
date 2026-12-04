@@ -137,7 +137,8 @@ app.use((err, req, res, next) => {
   } else if (err.name === "ValidationError") {
     statusCode = 400;
   }
-  res.status(statusCode).send(message);
+  res.render("listings/error.ejs", { message });
+  // res.status(statusCode).send(message);
 });
 
 app.listen(8080, () => {
