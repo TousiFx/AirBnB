@@ -74,6 +74,15 @@ app.post(
       throw new ExpressError(400, "Send valid data for listing");
     }
     const newListing = new Listing(req.body.listing);
+    if (!newListing.title) {
+      throw new ExpressError(400, "Send valid data for title");
+    }
+    if (!newListing.description) {
+      throw new ExpressError(400, "Send valid data for description");
+    }
+    if (!newListing.location) {
+      throw new ExpressError(400, "Send valid data for location");
+    }
     await newListing.save();
     res.redirect("/listings");
   }),
