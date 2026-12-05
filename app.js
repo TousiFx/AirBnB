@@ -6,6 +6,7 @@ const path = require("path");
 const methodOverride = require("method-override");
 const ejsMate = require("ejs-mate");
 const wrapAsync = require("./utils/wrapAsync.js");
+const { listingSchema } = require("./schema.js");
 
 class ExpressError extends Error {
   constructor(statusCode, message) {
@@ -13,6 +14,13 @@ class ExpressError extends Error {
     this.statusCode = statusCode;
   }
 }
+const validationListing = (req, res, next) => {
+  const result = listingSchema.validate(req.body);
+  if (result.error) {
+    throw new ExpressError(400, result.error);
+  }
+  next();
+};
 
 const MONGO_URL = "mongodb://127.0.0.1:27017/Travel";
 
@@ -42,6 +50,7 @@ app.get("/", (req, res) => {
 //Index Route
 app.get(
   "/listings",
+  validationListing,
   wrapAsync(async (req, res) => {
     const allListings = await Listing.find({});
     res.render("listings/index.ejs", { allListings });
@@ -69,20 +78,8 @@ app.get(
 //Create Route
 app.post(
   "/listings",
+  validationListing,
   wrapAsync(async (req, res) => {
-    if (!req.body || !req.body.listing) {
-      throw new ExpressError(400, "Send valid data for listing");
-    }
-    const newListing = new Listing(req.body.listing);
-    if (!newListing.title) {
-      throw new ExpressError(400, "Send valid data for title");
-    }
-    if (!newListing.description) {
-      throw new ExpressError(400, "Send valid data for description");
-    }
-    if (!newListing.location) {
-      throw new ExpressError(400, "Send valid data for location");
-    }
     await newListing.save();
     res.redirect("/listings");
   }),
