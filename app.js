@@ -145,6 +145,7 @@ app.use((err, req, res, next) => {
   }
   res.render("listings/error.ejs", { message });
   // res.status(statusCode).send(message);
+  //update route
 });
 
 app.listen(8080, () => {
