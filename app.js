@@ -23,7 +23,7 @@ const validationListing = (req, res, next) => {
 };
 
 const MONGO_URL = "mongodb://127.0.0.1:27017/Travel";
-
+//main connection
 main()
   .then(() => {
     console.log("connected to DB");
