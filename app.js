@@ -8,6 +8,7 @@ const ejsMate = require("ejs-mate");
 const wrapAsync = require("./utils/wrapAsync.js");
 const { listingSchema } = require("./schema.js");
 
+//ExpressError Validation
 class ExpressError extends Error {
   constructor(statusCode, message) {
     super(message);
