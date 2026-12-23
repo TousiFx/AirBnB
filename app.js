@@ -16,9 +16,10 @@ class ExpressError extends Error {
   }
 }
 const validationListing = (req, res, next) => {
-  const result = listingSchema.validate(req.body);
-  if (result.error) {
-    throw new ExpressError(400, result.error);
+  const { error } = listingSchema.validate(req.body);
+  if (error) {
+    const errMsg = error.details.map((el) => el.message).join(", ");
+    throw new ExpressError(400, errMsg);
   }
   next();
 };
@@ -51,7 +52,6 @@ app.get("/", (req, res) => {
 //Index Route
 app.get(
   "/listings",
-  validationListing,
   wrapAsync(async (req, res) => {
     const allListings = await Listing.find({});
     res.render("listings/index.ejs", { allListings });
@@ -81,6 +81,7 @@ app.post(
   "/listings",
   validationListing,
   wrapAsync(async (req, res) => {
+    const newListing = new Listing(req.body.listing);
     await newListing.save();
     res.redirect("/listings");
   }),
@@ -102,10 +103,8 @@ app.get(
 //Update Route
 app.put(
   "/listings/:id",
+  validationListing,
   wrapAsync(async (req, res) => {
-    if (!req.body || !req.body.listing) {
-      throw new ExpressError(400, "Send valid data for listing");
-    }
     let { id } = req.params;
     const updatedListing = await Listing.findByIdAndUpdate(
       id,
@@ -144,9 +143,7 @@ app.use((err, req, res, next) => {
   } else if (err.name === "ValidationError") {
     statusCode = 400;
   }
-  res.render("listings/error.ejs", { message });
-  // res.status(statusCode).send(message);
-  //update route
+  res.status(statusCode).render("listings/error.ejs", { message });
 });
 
 app.listen(8080, () => {

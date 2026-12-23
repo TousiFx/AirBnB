@@ -33,8 +33,7 @@
           class="form-control"
           rows="3"
           required
-        >
-<%= listing.description %></textarea>
+        ><%= listing.description %></textarea>
 
         <div class="invalid-feedback">Please enter the Description.</div>
       </div>
@@ -44,7 +43,7 @@
         <label for="image" class="form-label">Image Link</label>
         <input
           id="image"
-          name="listing[url]"
+          name="listing[image][url]"
           value="<%= listing.image?.url || '' %>"
           type="text"
           class="form-control"
