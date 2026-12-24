@@ -7,24 +7,9 @@ const path = require("path");
 const methodOverride = require("method-override");
 const ejsMate = require("ejs-mate");
 const wrapAsync = require("./utils/wrapAsync.js");
-const { listingSchema, reviewSchema } = require("./schema.js");
+const ExpressError = require("./utils/ExpressError.js");
+const { reviewSchema } = require("./schema.js");
 const Listings = require("./routes/listing.js");
-
-//ExpressError Validation
-class ExpressError extends Error {
-  constructor(statusCode, message) {
-    super(message);
-    this.statusCode = statusCode;
-  }
-}
-const validationListing = (req, res, next) => {
-  const { error } = listingSchema.validate(req.body);
-  if (error) {
-    const errMsg = error.details.map((el) => el.message).join(", ");
-    throw new ExpressError(400, errMsg);
-  }
-  next();
-};
 
 const validateReview = (req, res, next) => {
   const { error } = reviewSchema.validate(req.body);
@@ -59,6 +44,8 @@ app.use(express.static(path.join(__dirname, "/public")));
 app.get("/", (req, res) => {
   res.send("Hi, I am root");
 });
+app.use("/listings", Listings);
+
 //Reviews
 //Post Review Route
 app.post(
@@ -78,7 +65,6 @@ app.post(
     res.redirect(`/listings/${listing._id}`);
   }),
 );
-app.use("/listings", Listings);
 
 //Delete Review Route
 app.delete(
