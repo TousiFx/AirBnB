@@ -8,6 +8,7 @@ const methodOverride = require("method-override");
 const ejsMate = require("ejs-mate");
 const wrapAsync = require("./utils/wrapAsync.js");
 const { listingSchema, reviewSchema } = require("./schema.js");
+const Listings = require("./routes/listing.js");
 
 //ExpressError Validation
 class ExpressError extends Error {
@@ -58,89 +59,6 @@ app.use(express.static(path.join(__dirname, "/public")));
 app.get("/", (req, res) => {
   res.send("Hi, I am root");
 });
-
-//Index Route
-app.get(
-  "/listings",
-  wrapAsync(async (req, res) => {
-    const allListings = await Listing.find({});
-    res.render("listings/index.ejs", { allListings });
-  }),
-);
-
-//New Route
-app.get("/listings/new", (req, res) => {
-  res.render("listings/new.ejs");
-});
-
-//Show Route
-app.get(
-  "/listings/:id",
-  wrapAsync(async (req, res) => {
-    let { id } = req.params;
-    const listing = await Listing.findById(id).populate("reviews");
-    if (!listing) {
-      throw new ExpressError(404, "Listing not found");
-    }
-    res.render("listings/show.ejs", { listing });
-  }),
-);
-
-//Create Route
-app.post(
-  "/listings",
-  validationListing,
-  wrapAsync(async (req, res) => {
-    const newListing = new Listing(req.body.listing);
-    await newListing.save();
-    res.redirect("/listings");
-  }),
-);
-
-//Edit Route
-app.get(
-  "/listings/:id/edit",
-  wrapAsync(async (req, res) => {
-    let { id } = req.params;
-    const listing = await Listing.findById(id);
-    if (!listing) {
-      throw new ExpressError(404, "Listing not found");
-    }
-    res.render("listings/edit.ejs", { listing });
-  }),
-);
-
-//Update Route
-app.put(
-  "/listings/:id",
-  validationListing,
-  wrapAsync(async (req, res) => {
-    let { id } = req.params;
-    const updatedListing = await Listing.findByIdAndUpdate(
-      id,
-      { ...req.body.listing },
-      { new: true, runValidators: true },
-    );
-    if (!updatedListing) {
-      throw new ExpressError(404, "Listing not found");
-    }
-    res.redirect(`/listings/${id}`);
-  }),
-);
-
-//Delete Route
-app.delete(
-  "/listings/:id",
-  wrapAsync(async (req, res) => {
-    let { id } = req.params;
-    let deletedListing = await Listing.findByIdAndDelete(id);
-    if (!deletedListing) {
-      throw new ExpressError(404, "Listing not found");
-    }
-    res.redirect("/listings");
-  }),
-);
-
 //Reviews
 //Post Review Route
 app.post(
@@ -160,6 +78,7 @@ app.post(
     res.redirect(`/listings/${listing._id}`);
   }),
 );
+app.use("/listings", Listings);
 
 //Delete Review Route
 app.delete(
@@ -175,7 +94,6 @@ app.delete(
 app.use((req, res, next) => {
   next(new ExpressError(404, "Page Not Found"));
 });
-
 app.use((err, req, res, next) => {
   let { statusCode = 500, message = "Something went wrong" } = err;
   if (err.name === "CastError") {
