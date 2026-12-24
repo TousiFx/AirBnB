@@ -24,35 +24,14 @@
 
 <section class="reviews-section mb-4">
   <h4>Leave a Review</h4>
-  <form
-    action="/listings/<%= listing._id %>/reviews"
-    method="POST"
-    novalidate
-    class="needs-validation"
-  >
+  <form action="/listings/<%= listing._id %>/reviews" method="POST" novalidate class="needs-validation">
     <div class="mb-3 mt-3">
       <label for="rating" class="form-label">Rating</label>
-      <input
-        type="range"
-        min="1"
-        max="5"
-        id="rating"
-        name="review[rating]"
-        class="form-range"
-        value="5"
-      />
+      <input type="range" min="1" max="5" id="rating" name="review[rating]" class="form-range" value="5" />
     </div>
     <div class="mb-3">
       <label for="comment" class="form-label">Comments</label>
-      <textarea
-        name="review[comment]"
-        id="comment"
-        cols="30"
-        rows="4"
-        class="form-control"
-        placeholder="Share your experience..."
-        required
-      ></textarea>
+      <textarea name="review[comment]" id="comment" cols="30" rows="4" class="form-control" placeholder="Share your experience..." required></textarea>
       <div class="invalid-feedback">Please add some comments for your review.</div>
     </div>
     <button class="btn btn-outline-dark">Submit</button>
@@ -72,11 +51,7 @@
             <span class="text-muted fw-normal small ms-1"><%= review.rating %>/5</span>
           </p>
           <p class="card-text flex-grow-1"><%= review.comment %></p>
-          <form
-            class="review-delete-form mt-2"
-            method="POST"
-            action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE"
-          >
+          <form class="review-delete-form mt-2" method="POST" action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE">
             <button class="btn btn-sm btn-dark">Delete</button>
           </form>
         </div>
