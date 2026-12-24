@@ -6,6 +6,7 @@ const methodOverride = require("method-override");
 const ejsMate = require("ejs-mate");
 const ExpressError = require("./utils/ExpressError.js");
 const serverRoutes = require("./class/server.js");
+const cookiePaser = require("cookie-parser");
 
 const MONGO_URL = "mongodb://127.0.0.1:27017/Travel";
 //main connection
@@ -27,9 +28,16 @@ app.set("views", path.join(__dirname, "views"));
 app.use(express.urlencoded({ extended: true }));
 app.use(methodOverride("_method"));
 app.use(express.static(path.join(__dirname, "/public")));
+app.use(cookiePaser());
 
 app.get("/", (req, res) => {
   res.send("Hi, I am root");
+});
+
+app.get("/cookies", (req, res) => {
+  res.cookie("greet", "hello");
+  console.log(req.cookies);
+  res.send("Hi, I am cookies");
 });
 app.use("/", serverRoutes);
 //error Route
