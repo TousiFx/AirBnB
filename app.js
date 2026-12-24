@@ -5,8 +5,7 @@ const path = require("path");
 const methodOverride = require("method-override");
 const ejsMate = require("ejs-mate");
 const ExpressError = require("./utils/ExpressError.js");
-const Listings = require("./routes/listing.js");
-const Reviews = require("./routes/reviews.js");
+const serverRoutes = require("./class/server.js");
 
 const MONGO_URL = "mongodb://127.0.0.1:27017/Travel";
 //main connection
@@ -32,8 +31,7 @@ app.use(express.static(path.join(__dirname, "/public")));
 app.get("/", (req, res) => {
   res.send("Hi, I am root");
 });
-app.use("/listings", Listings);
-app.use("/listings/:id/reviews", Reviews);
+app.use("/", serverRoutes);
 //error Route
 app.use((req, res, next) => {
   next(new ExpressError(404, "Page Not Found"));
