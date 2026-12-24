@@ -28,17 +28,28 @@ app.set("views", path.join(__dirname, "views"));
 app.use(express.urlencoded({ extended: true }));
 app.use(methodOverride("_method"));
 app.use(express.static(path.join(__dirname, "/public")));
-app.use(cookiePaser());
+app.use(cookiePaser("secretcode"));
 
 app.get("/", (req, res) => {
   res.send("Hi, I am root");
 });
 
 app.get("/cookies", (req, res) => {
-  res.cookie("greet", "hello");
-  console.log(req.cookies);
+  res.cookie("Name", "Tousif");
+  res.cookie("Item", "Pizza");
+  console.dir(req.cookies);
   res.send("Hi, I am cookies");
 });
+
+app.get("/signedcookie", (req, res) => {
+  res.cookie("Made-IN", "India", { signed: true });
+  res.send("hello siged cookies");
+});
+app.get("/verify", (req, res) => {
+  console.log(req.signedCookies);
+  res.send(`cookie verify `);
+});
+
 app.use("/", serverRoutes);
 //error Route
 app.use((req, res, next) => {
