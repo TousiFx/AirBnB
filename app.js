@@ -10,7 +10,7 @@ const wrapAsync = require("./utils/wrapAsync.js");
 const ExpressError = require("./utils/ExpressError.js");
 const { reviewSchema } = require("./schema.js");
 const Listings = require("./routes/listing.js");
-
+const Reviews = require("./routes/reviews.js");
 const validateReview = (req, res, next) => {
   const { error } = reviewSchema.validate(req.body);
   if (error) {
@@ -47,6 +47,7 @@ app.get("/", (req, res) => {
 app.use("/listings", Listings);
 
 ///reviews
+app.use("/reviews", Reviews);
 //error Route
 app.use((req, res, next) => {
   next(new ExpressError(404, "Page Not Found"));
