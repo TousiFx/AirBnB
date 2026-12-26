@@ -7,6 +7,8 @@ const ejsMate = require("ejs-mate");
 const ExpressError = require("./utils/ExpressError.js");
 const serverRoutes = require("./class/server.js");
 const cookiePaser = require("cookie-parser");
+const flash = require("connect-flash");
+const session = require("express-session");
 
 const MONGO_URL = "mongodb://127.0.0.1:27017/Travel";
 //main connection
@@ -49,6 +51,17 @@ app.get("/verify", (req, res) => {
   console.log(req.signedCookies);
   res.send(`cookie verify `);
 });
+const sessionOption = {
+  secret: "mysupersecretstring",
+  resave: false,
+  saveUninitialized: true,
+  cookie: {
+    expires: Date.now() + 7 * 24 * 60 * 60 * 1000,
+    maxAge: 7 * 24 * 60 * 60 * 1000,
+    httpOnly: true,
+  },
+};
+app.use(session(sessionOption));
 
 app.use("/", serverRoutes);
 //error Route
@@ -57,6 +70,11 @@ app.use((req, res, next) => {
 });
 app.use((err, req, res, next) => {
   let { statusCode = 500, message = "Something went wrong" } = err;
+  if (err.name === "") {
+    req.flash("error", "user not register");
+  } else {
+    req.flash("success", "user successful register");
+  }
   if (err.name === "CastError") {
     statusCode = 400;
     message = "Invalid listing ID";

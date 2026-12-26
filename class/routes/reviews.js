@@ -5,6 +5,7 @@ const Review = require("../../models/review.js");
 const wrapAsync = require("../../utils/wrapAsync.js");
 const ExpressError = require("../../utils/ExpressError.js");
 const { reviewSchema } = require("../../schema.js");
+const flash = require("connect-flash");
 
 const validateReview = (req, res, next) => {
   const { error } = reviewSchema.validate(req.body);
@@ -14,7 +15,12 @@ const validateReview = (req, res, next) => {
   }
   next();
 };
-
+//flash
+router.use((req, res, next) => {
+  res.locals.successMsg = req.flash("success");
+  res.locals.errorMsg = req.flash("error");
+  next();
+});
 //Reviews
 //Post Review Route
 router.post(
