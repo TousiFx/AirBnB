@@ -62,7 +62,7 @@ const sessionOption = {
   },
 };
 app.use(session(sessionOption));
-
+app.use(flash());
 app.use("/", serverRoutes);
 //error Route
 app.use((req, res, next) => {
