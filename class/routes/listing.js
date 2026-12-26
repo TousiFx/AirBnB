@@ -34,7 +34,8 @@ router.get(
     let { id } = req.params;
     const listing = await Listing.findById(id).populate("reviews");
     if (!listing) {
-      throw new ExpressError(404, "Listing not found");
+      req.flash("error", "Listing you requested for does not exist!");
+      return res.redirect("/listings");
     }
     res.render("listings/show.ejs", { listing });
   }),
@@ -59,7 +60,8 @@ router.get(
     let { id } = req.params;
     const listing = await Listing.findById(id);
     if (!listing) {
-      throw new ExpressError(404, "Listing not found");
+      req.flash("error", "Listing you requested for does not exist!");
+      return res.redirect("/listings");
     }
     res.render("listings/edit.ejs", { listing });
   }),
@@ -74,11 +76,13 @@ router.put(
     const updatedListing = await Listing.findByIdAndUpdate(
       id,
       { ...req.body.listing },
-      { new: true, runValidators: true },
+      { returnDocument: "after", runValidators: true },
     );
     if (!updatedListing) {
-      throw new ExpressError(404, "Listing not found");
+      req.flash("error", "Listing you requested for does not exist!");
+      return res.redirect("/listings");
     }
+    req.flash("success", "Listing updated!");
     res.redirect(`/listings/${id}`);
   }),
 );
@@ -90,9 +94,10 @@ router.delete(
     let { id } = req.params;
     let deletedListing = await Listing.findByIdAndDelete(id);
     if (!deletedListing) {
-      throw new ExpressError(404, "Listing not found");
+      req.flash("error", "Listing you requested for does not exist!");
+      return res.redirect("/listings");
     }
-    req.flash("delete", "Post has been deleted");
+    req.flash("delete", "Listing deleted!");
     res.redirect("/listings");
   }),
 );
