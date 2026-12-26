@@ -36,21 +36,6 @@ app.get("/", (req, res) => {
   res.send("Hi, I am root");
 });
 
-app.get("/cookies", (req, res) => {
-  res.cookie("Name", "Tousif");
-  res.cookie("Item", "Pizza");
-  console.dir(req.cookies);
-  res.send("Hi, I am cookies");
-});
-
-app.get("/signedcookie", (req, res) => {
-  res.cookie("Made-IN", "India", { signed: true });
-  res.send("hello siged cookies");
-});
-app.get("/verify", (req, res) => {
-  console.log(req.signedCookies);
-  res.send(`cookie verify `);
-});
 const sessionOption = {
   secret: "mysupersecretstring",
   resave: false,
@@ -63,18 +48,17 @@ const sessionOption = {
 };
 app.use(session(sessionOption));
 app.use(flash());
+
+//Listing route
 app.use("/", serverRoutes);
+
 //error Route
 app.use((req, res, next) => {
   next(new ExpressError(404, "Page Not Found"));
 });
 app.use((err, req, res, next) => {
   let { statusCode = 500, message = "Something went wrong" } = err;
-  if (err.name === "") {
-    req.flash("error", "user not register");
-  } else {
-    req.flash("success", "user successful register");
-  }
+
   if (err.name === "CastError") {
     statusCode = 400;
     message = "Invalid listing ID";
@@ -87,3 +71,19 @@ app.use((err, req, res, next) => {
 app.listen(8080, () => {
   console.log("server is listening to port 8080");
 });
+
+// app.get("/cookies", (req, res) => {
+//   res.cookie("Name", "Tousif");
+//   res.cookie("Item", "Pizza");
+//   console.dir(req.cookies);
+//   res.send("Hi, I am cookies");
+// });
+
+// app.get("/signedcookie", (req, res) => {
+//   res.cookie("Made-IN", "India", { signed: true });
+//   res.send("hello siged cookies");
+// });
+// app.get("/verify", (req, res) => {
+//   console.log(req.signedCookies);
+//   res.send(`cookie verify `);
+// });
