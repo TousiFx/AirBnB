@@ -16,9 +16,12 @@ app.use(flash());
 
 app.get("/register", (req, res) => {
   let { name = "anonymous" } = req.query;
+  req.session.name = name;
   req.flash("success", "user successful register");
-  console.log(req.session);
-  res.send(`Welcome ${name} to register page`);
+  res.redirect("/hello");
+});
+app.get("/hello", (req, res) => {
+  res.render("page.ejs", { name: req.session.name });
 });
 app.get("/test", (req, res) => {
   res.send("test successful!");
