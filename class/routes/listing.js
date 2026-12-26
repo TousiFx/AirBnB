@@ -92,6 +92,7 @@ router.delete(
     if (!deletedListing) {
       throw new ExpressError(404, "Listing not found");
     }
+    req.flash("delete", "Post has been deleted");
     res.redirect("/listings");
   }),
 );

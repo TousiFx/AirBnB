@@ -50,6 +50,7 @@ app.use(session(sessionOption));
 app.use(flash());
 app.use((req, res, next) => {
   res.locals.success = req.flash("success");
+  res.locals.deleteMsg = req.flash("delete");
   next();
 });
 //Listing route
@@ -74,19 +75,3 @@ app.use((err, req, res, next) => {
 app.listen(8080, () => {
   console.log("server is listening to port 8080");
 });
-
-// app.get("/cookies", (req, res) => {
-//   res.cookie("Name", "Tousif");
-//   res.cookie("Item", "Pizza");
-//   console.dir(req.cookies);
-//   res.send("Hi, I am cookies");
-// });
-
-// app.get("/signedcookie", (req, res) => {
-//   res.cookie("Made-IN", "India", { signed: true });
-//   res.send("hello siged cookies");
-// });
-// app.get("/verify", (req, res) => {
-//   console.log(req.signedCookies);
-//   res.send(`cookie verify `);
-// });
