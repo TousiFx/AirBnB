@@ -54,9 +54,7 @@ app.use(flash());
 
 app.use(passport.initialize());
 app.use(passport.session());
-passport.use(new LocalStrategy(User.authenticate()));
-passport.serializeUser(User.serializeUser());
-passport.deserializeUser(User.deserializeUser());
+passport.use(new LocalStrategy(User.authenticate));
 
 app.use((req, res, next) => {
   res.locals.success = req.flash("success");
@@ -68,17 +66,13 @@ app.use((req, res, next) => {
 app.use("/", serverRoutes);
 //Fake user
 
-app.get("/demouser", async (req, res, next) => {
-  try {
-    let fakeUser = new User({
-      email: "student@gmail.com",
-      username: "student01",
-    });
-    let registerUser = await User.register(fakeUser, "helloworld");
-    res.send(registerUser);
-  } catch (err) {
-    next(err);
-  }
+app.get("/demouser", async (req, res) => {
+  let fakeUser1 = new User({
+    email: "student01@gmail.com",
+    username: "student01",
+  });
+  let regiterUser = await User.register(fakeUser1, "helloworld1");
+  res.send(regiterUser);
 });
 
 //error Route
