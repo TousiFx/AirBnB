@@ -9,9 +9,10 @@ const serverRoutes = require("./class/server.js");
 const cookieParser = require("cookie-parser");
 const flash = require("connect-flash");
 const session = require("express-session");
-const localStragy = require("passport-local");
+const LocalStrategy = require("passport-local");
 const passPort = require("passport");
 const User = require("./models/user.js");
+const passport = require("passport");
 
 const MONGO_URL = "mongodb://127.0.0.1:27017/Travel";
 //main connection
@@ -51,6 +52,11 @@ const sessionOption = {
 };
 app.use(session(sessionOption));
 app.use(flash());
+
+app.use(passport.initialize());
+app.use(passport.session());
+passport.use(new LocalStrategy(User.authenticate));
+
 app.use((req, res, next) => {
   res.locals.success = req.flash("success");
   res.locals.deleteMsg = req.flash("delete");
