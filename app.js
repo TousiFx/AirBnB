@@ -4,14 +4,15 @@ const mongoose = require("mongoose");
 const path = require("path");
 const methodOverride = require("method-override");
 const ejsMate = require("ejs-mate");
-const ExpressError = require("./utils/ExpressError.js");
-const serverRoutes = require("./class/server.js");
 const cookieParser = require("cookie-parser");
 const flash = require("connect-flash");
 const session = require("express-session");
 const LocalStrategy = require("passport-local");
-const User = require("./models/user.js");
 const passport = require("passport");
+
+const ExpressError = require("./utils/ExpressError.js");
+const serverRoutes = require("./class/server.js");
+const User = require("./models/user.js");
 
 const MONGO_URL = "mongodb://127.0.0.1:27017/Travel";
 //main connection
