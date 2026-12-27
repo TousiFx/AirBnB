@@ -68,7 +68,12 @@ app.use("/", serverRoutes);
 //Fake user
 
 app.get("/demouser", (req, res) => {
-  let fakeUser = new User({});
+  let fakeUser = new User({
+    email: "student@gmail.com",
+    username: "student01",
+  });
+  let regiterUser = User.register(fakeUser, "helloworld");
+  res.send(regiterUser);
 });
 
 //error Route

@@ -7,6 +7,6 @@ const userSchema = new Schema({
   email: { String, required: true },
 });
 
-User.plugin(passportLocalMongoose);
+userSchema.plugin(passportLocalMongoose);
 
-module.exports = mongoose.model("User", User);
+module.exports = mongoose.model("User", userSchema);
