@@ -65,6 +65,11 @@ app.use((req, res, next) => {
 });
 //Listing route
 app.use("/", serverRoutes);
+//Fake user
+
+app.get("/demouser", (req, res) => {
+  let fakeUser = new User({});
+});
 
 //error Route
 app.use((req, res, next) => {
