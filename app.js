@@ -9,6 +9,9 @@ const serverRoutes = require("./class/server.js");
 const cookieParser = require("cookie-parser");
 const flash = require("connect-flash");
 const session = require("express-session");
+const localStragy = require("passport-local");
+const passPort = require("passport");
+const User = require("./models/user.js");
 
 const MONGO_URL = "mongodb://127.0.0.1:27017/Travel";
 //main connection
