@@ -10,7 +10,6 @@ const cookieParser = require("cookie-parser");
 const flash = require("connect-flash");
 const session = require("express-session");
 const LocalStrategy = require("passport-local");
-const passPort = require("passport");
 const User = require("./models/user.js");
 const passport = require("passport");
 
@@ -55,7 +54,9 @@ app.use(flash());
 
 app.use(passport.initialize());
 app.use(passport.session());
-passport.use(new LocalStrategy(User.authenticate));
+passport.use(new LocalStrategy(User.authenticate()));
+passport.serializeUser(User.serializeUser());
+passport.deserializeUser(User.deserializeUser());
 
 app.use((req, res, next) => {
   res.locals.success = req.flash("success");
@@ -67,13 +68,17 @@ app.use((req, res, next) => {
 app.use("/", serverRoutes);
 //Fake user
 
-app.get("/demouser", (req, res) => {
-  let fakeUser = new User({
-    email: "student@gmail.com",
-    username: "student01",
-  });
-  let regiterUser = User.register(fakeUser, "helloworld");
-  res.send(regiterUser);
+app.get("/demouser", async (req, res, next) => {
+  try {
+    let fakeUser = new User({
+      email: "student@gmail.com",
+      username: "student01",
+    });
+    let registerUser = await User.register(fakeUser, "helloworld");
+    res.send(registerUser);
+  } catch (err) {
+    next(err);
+  }
 });
 
 //error Route
