@@ -1,5 +1,10 @@
+//
 const express = require("express");
 const router = express.Router();
+
+//Utils
+
+const { isLoggedIn } = require("../../middleware.js");
 const Listing = require("../../models/listing.js");
 const wrapAsync = require("../../utils/wrapAsync.js");
 const ExpressError = require("../../utils/ExpressError.js");
@@ -23,11 +28,9 @@ router.get(
 );
 
 //New Route
-router.get("/new", (req, res) => {
-  if (!req.isAuthenticated()) {
-    req.flash("error", "You must be logged in to create a listing.");
-    return res.redirect("/login");
-  }
+router.get("/new", isLoggedIn, (req, res) => {
+  console.log(req.user);
+
   res.render("listings/new.ejs");
 });
 
