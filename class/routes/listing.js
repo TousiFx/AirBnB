@@ -51,6 +51,7 @@ router.get(
 //Create Route
 router.post(
   "/",
+  isLoggedIn,
   validationListing,
   wrapAsync(async (req, res) => {
     const newListing = new Listing(req.body.listing);
@@ -63,6 +64,7 @@ router.post(
 //Edit Route
 router.get(
   "/:id/edit",
+  isLoggedIn,
   wrapAsync(async (req, res) => {
     let { id } = req.params;
     const listing = await Listing.findById(id);
@@ -77,6 +79,7 @@ router.get(
 //Update Route
 router.put(
   "/:id",
+  isLoggedIn,
   validationListing,
   wrapAsync(async (req, res) => {
     let { id } = req.params;
@@ -97,6 +100,7 @@ router.put(
 //Delete Route
 router.delete(
   "/:id",
+  isLoggedIn,
   wrapAsync(async (req, res) => {
     let { id } = req.params;
     let deletedListing = await Listing.findByIdAndDelete(id);
