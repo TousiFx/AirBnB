@@ -63,22 +63,24 @@ app.use((req, res, next) => {
   res.locals.error = req.flash("error");
   next();
 });
+
 //Listing route
 app.use("/", serverRoutes);
+
 //Fake user
 
-app.get("/demouser", async (req, res, next) => {
-  try {
-    let fakeUser1 = new User({
-      email: "student01@gmail.com",
-      username: "student01",
-    });
-    let regiterUser = await User.register(fakeUser1, "helloworld1");
-    res.send(regiterUser);
-  } catch (err) {
-    next(err);
-  }
-});
+// app.get("/demouser", async (req, res, next) => {
+//   try {
+//     let fakeUser1 = new User({
+//       email: "student01@gmail.com",
+//       username: "student01",
+//     });
+//     let regiterUser = await User.register(fakeUser1, "helloworld1");
+//     res.send(regiterUser);
+//   } catch (err) {
+//     next(err);
+//   }
+// });
 
 //error Route
 app.use((req, res, next) => {
