@@ -39,10 +39,11 @@ router.post(
   "/login",
   passport.authenticate("local", {
     failureRedirect: "/login",
-    failureMessage: true,
+    failureFlash: true,
   }),
   (req, res) => {
-    res.send("Welcome to T&T");
+    req.flash("success", "Welcome back to T&T");
+    res.redirect("/listings");
   },
 );
 module.exports = router;
