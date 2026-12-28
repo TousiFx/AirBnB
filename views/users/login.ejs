@@ -1,0 +1,37 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="row mt-3">
+  <h1 class="col-6 offset-3">Login on Travel&Tour</h1>
+  <div class="col-6 offset-3">
+    <form action="/login" method="POST" class="needs-validation" novalidate>
+      <div class="mt-3">
+        <label for="username" class="form-label">Username</label>
+        <input
+          id="username"
+          name="username"
+          placeholder="Eg: heal_21@"
+          type="text"
+          class="form-control"
+          required
+        />
+        <div class="invalid-feedback">Please enter the Username.</div>
+      </div>
+
+      <div class="mt-3">
+        <label for="password" class="form-label">Password</label>
+        <input
+          id="password"
+          name="password"
+          placeholder="Password"
+          type="password"
+          class="form-control"
+          required
+        />
+        <div class="invalid-feedback">Please enter the password</div>
+      </div>
+      <div class="mt-3">
+        <button class="btn btn-success">Login</button>
+      </div>
+    </form>
+  </div>
+</div>
