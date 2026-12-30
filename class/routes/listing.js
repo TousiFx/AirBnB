@@ -87,15 +87,20 @@ router.put(
   validationListing,
   wrapAsync(async (req, res) => {
     let { id } = req.params;
-    const updatedListing = await Listing.findByIdAndUpdate(
+    const listing = await Listing.findById(id);
+    if (!listing) {
+      req.flash("error", "Listing you requested for does not exist!");
+      return res.redirect("/listings");
+    }
+    if (!listing.owner.equals(res.locals.currUser._id)) {
+      req.flash("error", "you dont have permission to edit");
+      return res.redirect(`/listings/${id}`);
+    }
+    await Listing.findByIdAndUpdate(
       id,
       { ...req.body.listing },
       { returnDocument: "after", runValidators: true },
     );
-    if (!updatedListing) {
-      req.flash("error", "Listing you requested for does not exist!");
-      return res.redirect("/listings");
-    }
     req.flash("success", "Listing updated!");
     res.redirect(`/listings/${id}`);
   }),
