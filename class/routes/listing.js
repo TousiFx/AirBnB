@@ -3,12 +3,11 @@ const express = require("express");
 const router = express.Router();
 
 //Utils
-const { isLoggedIn } = require("../../middleware.js");
+const { isLoggedIn, isOwner } = require("../../middleware.js");
 const Listing = require("../../models/listing.js");
 const wrapAsync = require("../../utils/wrapAsync.js");
 const ExpressError = require("../../utils/ExpressError.js");
 const { listingSchema } = require("../../schema.js");
-const { isOwner } = require("../../middleware.js");
 
 //ValidationListing
 const validationListing = (req, res, next) => {
@@ -70,6 +69,7 @@ router.post(
 router.get(
   "/:id/edit",
   isLoggedIn,
+  isOwner,
   wrapAsync(async (req, res) => {
     let { id } = req.params;
     const listing = await Listing.findById(id);
@@ -103,6 +103,7 @@ router.put(
 router.delete(
   "/:id",
   isLoggedIn,
+  isOwner,
   wrapAsync(async (req, res) => {
     let { id } = req.params;
     let deletedListing = await Listing.findByIdAndDelete(id);
