@@ -23,7 +23,7 @@
 </form>
 <%}%>
 <hr class="my-4" />
-
+<%if(currUser){%>
 <section class="reviews-section mb-4">
   <h4>Leave a Review</h4>
   <form action="/listings/<%= listing._id %>/reviews" method="POST" novalidate class="needs-validation">
@@ -38,8 +38,9 @@
     </div>
     <button class="btn btn-outline-dark">Submit</button>
   </form>
-
   <hr class="my-4" />
+<%}%>
+  
 
   <h4>All Reviews</h4>
   <% if (listing.reviews && listing.reviews.length > 0) { %>
@@ -53,9 +54,11 @@
             <span class="text-muted fw-normal small ms-1"><%= review.rating %>/5</span>
           </p>
           <p class="card-text flex-grow-1"><%= review.comment %></p>
-          <form class="review-delete-form mt-2 mb-2" method="POST" action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE">
-            <button class="btn btn-sm btn-dark">Delete</button>
+     
+          <form class="review-delete-form mt-2 mb-2 pl-2" method="POST" action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE">
+            <button c lass="btn btn-sm btn-dark">Delete</button>
           </form>
+          
         </div>
       </div>
     </div>

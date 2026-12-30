@@ -7,17 +7,20 @@ const {
   validateReview,
   wrapAsync,
   ExpressError,
+  isLoggedIn,
 } = require("../../middleware.js");
 
 //Post Review Route
 router.post(
   "/",
+  isLoggedIn,
   validateReview,
   wrapAsync(async (req, res) => {
     const listing = await Listing.findById(req.params.id);
     if (!listing) {
       throw new ExpressError(404, "Listing not found");
     }
+    newReview.author = req.author._id;
     const newReview = new Review(req.body.review);
     listing.reviews.push(newReview);
 
@@ -31,6 +34,7 @@ router.post(
 //Delete Review Route
 router.delete(
   "/:reviewId",
+  isLoggedIn,
   wrapAsync(async (req, res) => {
     let { id, reviewId } = req.params;
     await Listing.findByIdAndUpdate(id, { $pull: { reviews: reviewId } });
