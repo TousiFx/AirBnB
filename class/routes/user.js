@@ -4,6 +4,7 @@ const passport = require("passport");
 
 const User = require("../../models/user.js");
 const wrapAsync = require("../../utils/wrapAsync.js");
+const { saveRedirectUrl } = require("../../middleware.js");
 
 router.get("/signup", (req, res) => {
   res.render("./users/signup.ejs");
@@ -20,8 +21,13 @@ router.post(
       });
       const registerUser = await User.register(newUser, password);
       console.log(registerUser);
-      req.flash("success", "welcome to Travel&tours");
-      res.redirect("/listings");
+      req.login(registerUser, (err) => {
+        if (err) {
+          return next(err);
+        }
+        req.flash("success", "welcome to Travel&tours");
+        res.redirect("/listings");
+      });
     } catch (e) {
       if (e.code === 11000 && e.keyPattern?.email) {
         req.flash("error", "This email is already registered.");
@@ -37,13 +43,14 @@ router.get("/login", (req, res) => {
 });
 router.post(
   "/login",
+  saveRedirectUrl,
   passport.authenticate("local", {
     failureRedirect: "/login",
     failureFlash: true,
   }),
   (req, res) => {
     req.flash("success", "Welcome back to T&T");
-    res.redirect("/listings");
+    res.redirect(req.session.redirectUrl);
   },
 );
 

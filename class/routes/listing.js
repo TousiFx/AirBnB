@@ -3,7 +3,7 @@ const express = require("express");
 const router = express.Router();
 
 //Utils
-const { isLoggedIn } = require("../../middleware.js");
+const { isLoggedIn } = require("../../middleware.ts");
 const Listing = require("../../models/listing.js");
 const wrapAsync = require("../../utils/wrapAsync.js");
 const ExpressError = require("../../utils/ExpressError.js");
