@@ -3,21 +3,15 @@ const express = require("express");
 const router = express.Router();
 
 //Utils
-const { isLoggedIn, isOwner } = require("../../middleware.js");
+const {
+  isLoggedIn,
+  isOwner,
+  validationListing,
+} = require("../../middleware.js");
 const Listing = require("../../models/listing.js");
 const wrapAsync = require("../../utils/wrapAsync.js");
 const ExpressError = require("../../utils/ExpressError.js");
 const { listingSchema } = require("../../schema.js");
-
-//ValidationListing
-const validationListing = (req, res, next) => {
-  const { error } = listingSchema.validate(req.body);
-  if (error) {
-    const errMsg = error.details.map((el) => el.message).join(", ");
-    throw new ExpressError(400, errMsg);
-  }
-  next();
-};
 
 //Index Route
 router.get(

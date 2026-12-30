@@ -24,8 +24,19 @@ module.exports.isOwner = async (req, res, next) => {
     return res.redirect("/listings");
   }
   if (!listing.owner.equals(res.locals.currUser._id)) {
-    req.flash("error", "you dont have permission to edit");
+    req.flash("error", "You are not authorized to modify this listing");
     return res.redirect(`/listings/${id}`);
   }
   next();
+};
+
+module.exports.validationListing = (req, res, next) => {
+  const validationListing = (req, res, next) => {
+    const { error } = listingSchema.validate(req.body);
+    if (error) {
+      const errMsg = error.details.map((el) => el.message).join(", ");
+      throw new ExpressError(400, errMsg);
+    }
+    next();
+  };
 };
