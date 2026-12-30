@@ -20,8 +20,8 @@ router.post(
     if (!listing) {
       throw new ExpressError(404, "Listing not found");
     }
-    newReview.author = req.author._id;
     const newReview = new Review(req.body.review);
+    newReview.author = req.user._id;
     listing.reviews.push(newReview);
 
     await newReview.save();
