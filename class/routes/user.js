@@ -3,8 +3,7 @@ const router = express.Router();
 const passport = require("passport");
 
 const User = require("../../models/user.js");
-const wrapAsync = require("../../utils/wrapAsync.js");
-const { saveRedirectUrl } = require("../../middleware.js");
+const { saveRedirectUrl, wrapAsync } = require("../../middleware.js");
 
 router.get("/signup", (req, res) => {
   res.render("./users/signup.ejs");
