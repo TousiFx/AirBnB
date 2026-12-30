@@ -12,7 +12,7 @@ router.get("/signup", (req, res) => {
 
 router.post(
   "/signup",
-  wrapAsync(async (req, res) => {
+  wrapAsync(async (req, res, next) => {
     try {
       let { username, email, password } = req.body;
       const newUser = new User({
@@ -50,7 +50,8 @@ router.post(
   }),
   (req, res) => {
     req.flash("success", "Welcome back to T&T");
-    res.redirect(req.session.redirectUrl);
+    let redirectUrl = res.locals.redirectUrl || "/listings";
+    res.redirect(redirectUrl);
   },
 );
 
@@ -59,9 +60,8 @@ router.get("/logout", (req, res, next) => {
     if (err) {
       return next(err);
     }
+    req.flash("success", "you have successful logout");
+    res.redirect("/listings");
   });
-
-  req.flash("success", "you have successful logout");
-  res.redirect("/listings");
 });
 module.exports = router;
