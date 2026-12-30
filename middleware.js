@@ -1,4 +1,13 @@
 const Listing = require("./models/listing.js");
+const { listingSchema, reviewSchema } = require("./schema.js");
+
+class ExpressError extends Error {
+  constructor(statusCode, message) {
+    super(message);
+    this.statusCode = statusCode;
+  }
+}
+module.exports.ExpressError = ExpressError;
 
 module.exports.isLoggedIn = (req, res, next) => {
   if (!req.isAuthenticated()) {
@@ -37,4 +46,19 @@ module.exports.validationListing = (req, res, next) => {
     throw new ExpressError(400, errMsg);
   }
   next();
+};
+
+module.exports.validateReview = (req, res, next) => {
+  const { error } = reviewSchema.validate(req.body);
+  if (error) {
+    const errMsg = error.details.map((el) => el.message).join(", ");
+    throw new ExpressError(400, errMsg);
+  }
+  next();
+};
+
+module.exports.wrapAsync = (fn) => {
+  return (req, res, next) => {
+    fn(req, res, next).catch(next);
+  };
 };

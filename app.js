@@ -10,7 +10,7 @@ const session = require("express-session");
 const LocalStrategy = require("passport-local");
 const passport = require("passport");
 
-const ExpressError = require("./utils/ExpressError.js");
+const { ExpressError } = require("./middleware.js");
 const serverRoutes = require("./class/server.js");
 const User = require("./models/user.js");
 const { isFloat16Array } = require("util/types");
