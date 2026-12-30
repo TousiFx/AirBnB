@@ -8,6 +8,7 @@ const {
   wrapAsync,
   ExpressError,
   isLoggedIn,
+  isReviewAuthor,
 } = require("../../middleware.js");
 
 //Post Review Route
@@ -35,6 +36,7 @@ router.post(
 router.delete(
   "/:reviewId",
   isLoggedIn,
+  isReviewAuthor,
   wrapAsync(async (req, res) => {
     let { id, reviewId } = req.params;
     await Listing.findByIdAndUpdate(id, { $pull: { reviews: reviewId } });

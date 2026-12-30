@@ -1,4 +1,5 @@
 const Listing = require("./models/listing.js");
+const Review = require("./models/review.js");
 const { listingSchema, reviewSchema } = require("./schema.js");
 
 class ExpressError extends Error {
@@ -61,4 +62,18 @@ module.exports.wrapAsync = (fn) => {
   return (req, res, next) => {
     fn(req, res, next).catch(next);
   };
+};
+
+module.exports.isReviewAuthor = async (req, res, next) => {
+  let { id, reviewId } = req.params;
+  const review = await Review.findById(reviewId);
+  if (!review) {
+    req.flash("error", "Review you requested for does not exist!");
+    return res.redirect(`/listings/${id}`);
+  }
+  if (!review.author || !review.author.equals(res.locals.currUser._id)) {
+    req.flash("error", "You did not create this review");
+    return res.redirect(`/listings/${id}`);
+  }
+  next();
 };
