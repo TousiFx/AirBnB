@@ -13,6 +13,7 @@ const passport = require("passport");
 const ExpressError = require("./utils/ExpressError.js");
 const serverRoutes = require("./class/server.js");
 const User = require("./models/user.js");
+const { isFloat16Array } = require("util/types");
 
 const MONGO_URL = "mongodb://127.0.0.1:27017/Travel";
 //main connection
@@ -69,21 +70,6 @@ app.use((req, res, next) => {
 
 //Listing route
 app.use("/", serverRoutes);
-
-//Fake user
-
-// app.get("/demouser", async (req, res, next) => {
-//   try {
-//     let fakeUser1 = new User({
-//       email: "student01@gmail.com",
-//       username: "student01",
-//     });
-//     let regiterUser = await User.register(fakeUser1, "helloworld1");
-//     res.send(regiterUser);
-//   } catch (err) {
-//     next(err);
-//   }
-// });
 
 //error Route
 app.use((req, res, next) => {
