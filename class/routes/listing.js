@@ -58,6 +58,7 @@ router.post(
   validationListing,
   wrapAsync(async (req, res) => {
     const newListing = new Listing(req.body.listing);
+    newListing.owner = req.user._id;
     await newListing.save();
     req.flash("success", "New listing has added");
     res.redirect("/listings");
