@@ -1,7 +1,7 @@
 //Express
 const express = require("express");
 const router = express.Router();
-const ListingController = require("../../controllers/listing");
+const lisitngController = require("../../controllers/listing");
 
 //Utils
 const {
@@ -15,7 +15,7 @@ const Listing = require("../../models/listing.js");
 const { listingSchema } = require("../../schema.js");
 
 //Index Route
-router.get("/", ListingController.index);
+router.get("/", lisitngController.index);
 
 //New Route
 router.get("/new", isLoggedIn, (req, res) => {
