@@ -1,5 +1,5 @@
 const { wrapAsync } = require("../middleware");
-
+const User = require("../models/user");
 module.exports.signUp = wrapAsync(async (req, res, next) => {
   try {
     let { username, email, password } = req.body;
@@ -13,7 +13,7 @@ module.exports.signUp = wrapAsync(async (req, res, next) => {
       if (err) {
         return next(err);
       }
-      req.flash("success", "welcome to Travel&tours");
+      req.flash("success", "Welcome to Travel&tours");
       res.redirect("/listings");
     });
   } catch (e) {
@@ -41,7 +41,7 @@ module.exports.logOut = (req, res, next) => {
     if (err) {
       return next(err);
     }
-    req.flash("success", "you have successful logout");
+    req.flash("success", "You have successful logout");
     res.redirect("/listings");
   });
 };
