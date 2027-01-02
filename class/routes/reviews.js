@@ -1,5 +1,7 @@
 const express = require("express");
 const router = express.Router({ mergeParams: true });
+
+//Reuire_File
 const Listing = require("../../models/listing.js");
 const Review = require("../../models/review.js");
 const { reviewSchema } = require("../../schema.js");
@@ -12,10 +14,10 @@ const {
   isReviewAuthor,
 } = require("../../middleware.js");
 
-//Post Review Route
+//Post_Review_Route
 router.post("/", isLoggedIn, validateReview, reviewController.postReview);
 
-//Delete Review Route
+//Delete_Review_Route
 router.delete(
   "/:reviewId",
   isLoggedIn,
