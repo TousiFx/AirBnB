@@ -43,6 +43,6 @@ router.put(
 );
 
 //Delete Route
-router.delete("/:id", isLoggedIn, isOwner, lisitngController.deleteLising);
+router.delete("/:id", isLoggedIn, isOwner, lisitngController.deleteListing);
 
 module.exports = router;

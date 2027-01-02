@@ -52,7 +52,7 @@ module.exports.editListing = wrapAsync(async (req, res) => {
   req.flash("success", "Listing updated!");
   res.redirect(`/listings/${id}`);
 });
-module.exports.deleteLising = wrapAsync(async (req, res) => {
+module.exports.deleteListing = wrapAsync(async (req, res) => {
   let { id } = req.params;
   let deletedListing = await Listing.findByIdAndDelete(id);
   if (!deletedListing) {
