@@ -11,6 +11,7 @@ module.exports.newForm = (req, res) => {
 
   res.render("listings/new.ejs");
 };
+
 module.exports.showListing = wrapAsync(async (req, res) => {
   let { id } = req.params;
   const listing = await Listing.findById(id)
@@ -25,6 +26,7 @@ module.exports.showListing = wrapAsync(async (req, res) => {
   }
   res.render("listings/show.ejs", { listing });
 });
+
 module.exports.createListing = wrapAsync(async (req, res) => {
   const newListing = new Listing(req.body.listing);
   newListing.owner = req.user._id;
@@ -42,6 +44,7 @@ module.exports.renderEditForm = wrapAsync(async (req, res) => {
   }
   res.render("listings/edit.ejs", { listing });
 });
+
 module.exports.editListing = wrapAsync(async (req, res) => {
   let { id } = req.params;
   await Listing.findByIdAndUpdate(
@@ -52,6 +55,7 @@ module.exports.editListing = wrapAsync(async (req, res) => {
   req.flash("success", "Listing updated!");
   res.redirect(`/listings/${id}`);
 });
+
 module.exports.deleteListing = wrapAsync(async (req, res) => {
   let { id } = req.params;
   let deletedListing = await Listing.findByIdAndDelete(id);

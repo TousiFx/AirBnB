@@ -16,6 +16,7 @@ module.exports.postReview = wrapAsync(async (req, res) => {
   req.flash("success", "New review added!");
   res.redirect(`/listings/${listing._id}`);
 });
+
 module.exports.deleteReview = wrapAsync(async (req, res) => {
   let { id, reviewId } = req.params;
   await Listing.findByIdAndUpdate(id, { $pull: { reviews: reviewId } });
