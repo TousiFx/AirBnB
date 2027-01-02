@@ -1,5 +1,6 @@
 const { wrapAsync } = require("../middleware");
 const Listing = require("../models/listing");
+const Review = require("../models/review");
 
 module.exports.postReview = wrapAsync(async (req, res) => {
   const listing = await Listing.findById(req.params.id);
