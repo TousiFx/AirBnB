@@ -1,6 +1,7 @@
 //Express
 const express = require("express");
 const router = express.Router();
+const ListingController = require("../../controllers/listing");
 
 //Utils
 const {
@@ -14,13 +15,7 @@ const Listing = require("../../models/listing.js");
 const { listingSchema } = require("../../schema.js");
 
 //Index Route
-router.get(
-  "/",
-  wrapAsync(async (req, res) => {
-    const allListings = await Listing.find({});
-    res.render("listings/index.ejs", { allListings });
-  }),
-);
+router.get("/", ListingController.index);
 
 //New Route
 router.get("/new", isLoggedIn, (req, res) => {
