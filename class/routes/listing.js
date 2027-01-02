@@ -18,11 +18,7 @@ const { listingSchema } = require("../../schema.js");
 router.get("/", lisitngController.index);
 
 //New Route
-router.get("/new", isLoggedIn, (req, res) => {
-  console.log(req.user);
-
-  res.render("listings/new.ejs");
-});
+router.get("/new", isLoggedIn, lisitngController.newForm);
 
 //Show Route
 router.get(
