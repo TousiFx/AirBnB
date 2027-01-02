@@ -13,36 +13,21 @@ const {
   ExpressError,
 } = require("../../middleware.js");
 
-//Index Route
-router.get("/", lisitngController.index);
+router
+  .route("/")
+  .get(lisitngController.index)
+  .post(isLoggedIn, validationListing, lisitngController.createListing);
 
 //New Route
 router.get("/new", isLoggedIn, lisitngController.newForm);
 
-//Show Route
-router.get("/:id", lisitngController.showListing);
-
-//Create Route
-router.post(
-  "/",
-  isLoggedIn,
-  validationListing,
-  lisitngController.createListing,
-);
+router
+  .route("/:id")
+  .get(lisitngController.showListing)
+  .put(isLoggedIn, isOwner, validationListing, lisitngController.editListing)
+  .delete(isLoggedIn, isOwner, lisitngController.deleteListing);
 
 //Edit Route
 router.get("/:id/edit", isLoggedIn, isOwner, lisitngController.renderEditForm);
-
-//Update Route
-router.put(
-  "/:id",
-  isLoggedIn,
-  isOwner,
-  validationListing,
-  lisitngController.editListing,
-);
-
-//Delete Route
-router.delete("/:id", isLoggedIn, isOwner, lisitngController.deleteListing);
 
 module.exports = router;

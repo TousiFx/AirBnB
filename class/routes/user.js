@@ -20,7 +20,7 @@ router.post(
     failureRedirect: "/login",
     failureFlash: true,
   }),
-  userController.loggingAutharication,
+  userController.loggingAuthentication,
 );
 
 router.get("/logout", userController.logOut);

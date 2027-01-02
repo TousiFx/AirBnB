@@ -30,7 +30,7 @@ module.exports.renderLoginForm = (req, res) => {
   res.render("./users/login.ejs");
 };
 
-module.exports.loggingAutharication = (req, res) => {
+module.exports.loggingAuthentication = (req, res) => {
   req.flash("success", "Welcome back to T&T");
   let redirectUrl = res.locals.redirectUrl || "/listings";
   res.redirect(redirectUrl);
